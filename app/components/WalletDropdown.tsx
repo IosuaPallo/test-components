@@ -81,9 +81,9 @@ export default function WalletDropdown({ isOpen, onClose, accentColor }: WalletD
         <div className={styles.walletInfo}>
           <div className={styles.walletLabel}>Main Wallet</div>
           <div className={styles.walletAddress}>
-            <span>{mockWalletData.address}</span>
+            <span className={styles.addressText}>{mockWalletData.address}</span>
             <button className={styles.copyButton} title="Copy address">
-              📋
+              <ContentCopyIcon sx={{ fontSize: 16 }} />
             </button>
           </div>
         </div>

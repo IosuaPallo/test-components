@@ -62,7 +62,7 @@ export default function WalletDropdown({ isOpen, onClose, accentColor }: WalletD
   const dropdownStyle = accentColor
     ? {
         boxShadow: `inset 0 0 0 20px ${accentColor}, 0 20px 60px rgba(155, 77, 202, 0.4)`,
-        '--grid-color': hexToRgba(accentColor, 0.1),
+        '--grid-color': hexToRgba(accentColor, 0.2),
       } as React.CSSProperties
     : ({} as React.CSSProperties);
 

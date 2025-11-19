@@ -21,7 +21,7 @@ export default function Home() {
           <div className={styles.intro}>
             <h1>Wallet Dropdown Demo</h1>
             <p>
-              Click the "Connect Wallet" button in the header to see the dropdown. This component is ready to be integrated with mx-sdk-dapp and mx-sdk-core for real wallet data.
+              Click your HeroTag in the header to see your wallet dropdown. This component is ready to be integrated with mx-sdk-dapp and mx-sdk-core for real wallet data.
             </p>
           </div>
           <div className={styles.ctas}>

@@ -81,7 +81,10 @@ export default function WalletDropdown({ isOpen, onClose, shadowAccentColor, gri
           />
           <motion.div
             className={styles.dropdown}
-            style={dropdownStyle}
+            style={{
+              boxShadow: shadowAccentColor ? `inset 0 0 0 20px ${shadowAccentColor}, 0 20px 60px rgba(35, 247, 221, 0.25)` : "",
+              '--grid-color': gridAccentColor ?? ""
+            }}
             initial={{ opacity: 0, y: -20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.95 }}

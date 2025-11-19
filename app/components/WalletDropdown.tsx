@@ -59,8 +59,6 @@ export default function WalletDropdown({ isOpen, onClose, accentColor }: WalletD
     onClose();
   };
 
-  if (!isOpen) return null;
-
   const dropdownStyle = accentColor
     ? {
         boxShadow: `inset 0 0 0 2px ${accentColor}, 0 20px 60px rgba(155, 77, 202, 0.2)`,
@@ -69,9 +67,30 @@ export default function WalletDropdown({ isOpen, onClose, accentColor }: WalletD
     : ({} as React.CSSProperties);
 
   return (
-    <>
-      <div className={styles.overlay} onClick={onClose} />
-      <div className={styles.dropdown} style={dropdownStyle}>
+    <AnimatePresence>
+      {isOpen && (
+        <>
+          <motion.div
+            className={styles.overlay}
+            onClick={onClose}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+          />
+          <motion.div
+            className={styles.dropdown}
+            style={dropdownStyle}
+            initial={{ opacity: 0, y: -20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -20, scale: 0.95 }}
+            transition={{
+              type: 'spring',
+              stiffness: 400,
+              damping: 30,
+              duration: 0.3,
+            }}
+          >
         <div className={styles.header}>
           <div className={styles.avatarContainer}>
             <div className={styles.avatar}>{mockWalletData.avatar}</div>
@@ -114,7 +133,9 @@ export default function WalletDropdown({ isOpen, onClose, accentColor }: WalletD
             <span className={styles.actionLabel}>Log out</span>
           </button>
         </div>
-      </div>
-    </>
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
   );
 }

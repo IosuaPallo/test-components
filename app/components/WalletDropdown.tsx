@@ -60,13 +60,6 @@ export default function WalletDropdown({ isOpen, onClose, shadowAccentColor, gri
     onClose();
   };
 
-  const dropdownStyle = shadowAccentColor
-    ? {
-      boxShadow: `inset 0 0 0 20px ${shadowAccentColor}, 0 20px 60px rgba(35, 247, 221, 0.25)`,
-        '--grid-color': gridAccentColor,
-      } as React.CSSProperties
-    : ({} as React.CSSProperties);
-
   return (
     <AnimatePresence>
       {isOpen && (

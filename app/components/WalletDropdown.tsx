@@ -49,13 +49,13 @@ export default function WalletDropdown({ isOpen, onClose, accentColor }: WalletD
     ? {
         boxShadow: `inset 0 0 0 2px ${accentColor}, 0 20px 60px rgba(155, 77, 202, 0.2)`,
         '--grid-color': accentColor,
-      }
-    : undefined;
+      } as React.CSSProperties
+    : ({} as React.CSSProperties);
 
   return (
     <>
       <div className={styles.overlay} onClick={onClose} />
-      <div className={styles.dropdown} style={dropdownStyle as React.CSSProperties}>
+      <div className={styles.dropdown} style={dropdownStyle}>
         <div className={styles.header}>
           <div className={styles.avatarContainer}>
             <div className={styles.avatar}>{mockWalletData.avatar}</div>

@@ -44,6 +44,8 @@
   align-items: center;
   gap: 16px;
   margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
 }
 
 .avatarContainer {
@@ -72,6 +74,8 @@
 
 .walletInfo {
   margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
 }
 
 .walletLabel {
@@ -110,6 +114,8 @@
 
 .balanceSection {
   margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
 }
 
 .usdBalance {
@@ -150,6 +156,8 @@
   height: 1px;
   background: rgba(155, 77, 202, 0.2);
   margin: 20px 0;
+  position: relative;
+  z-index: 1;
 }
 
 .actions {
@@ -157,6 +165,8 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
   margin-top: 8px;
+  position: relative;
+  z-index: 1;
 }
 
 .actionButton {

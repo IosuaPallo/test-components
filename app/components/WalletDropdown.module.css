@@ -30,12 +30,12 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    var(--grid-color, rgba(35, 247, 221, 0.2)) 1px,
+    var(--grid-color, rgba(35, 247, 221, 0.15)) 1px,
     transparent 1px
   ),
   linear-gradient(
     90deg,
-    var(--grid-color, rgba(35, 247, 221, 0.2)) 1px,
+    var(--grid-color, rgba(35, 247, 221, 0.15)) 1px,
     transparent 1px
   );
   background-size: 40px 40px;

@@ -182,11 +182,10 @@
 
 @media (max-width: 640px) {
   .dropdown {
-    max-width: 100%;
-    margin-left: -24px;
-    margin-right: -24px;
+    width: 90vw;
+    right: 50%;
+    transform: translateX(50%);
     border-radius: 12px;
-    width: calc(100% + 48px);
   }
 
   .usdBalance {

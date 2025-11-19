@@ -148,7 +148,7 @@
 
 .tokenLabel {
   display: inline-block;
-  background: rgba(35,247,221 0.3);
+  background: rgba(35,247,221, 0.3);
   color: #ffffff;
   padding: 4px 8px;
   border-radius: 4px;

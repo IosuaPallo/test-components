@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import WalletDropdown from './WalletDropdown';
+import LogoButton from './LogoButton';
 import styles from './Header.module.css';
 
 export default function Header() {

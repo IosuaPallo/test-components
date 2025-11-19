@@ -61,7 +61,7 @@
   width: 48px;
   height: 48px;
   border-radius: 8px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, rgba(35,247,221,1) 0%, rgba(51,247,221,1) 100%);
   display: flex;
   align-items: center;
   justify-content: center;

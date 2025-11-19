@@ -39,7 +39,8 @@ const mockWalletData: WalletData = {
 interface WalletDropdownProps {
   isOpen: boolean;
   onClose: () => void;
-  accentColor?: string;
+  shadowAccentColor?: string;
+  gridAccentColor?: string; 
 }
 
 const hexToRgba = (hex: string, alpha: number): string => {
@@ -53,16 +54,16 @@ const hexToRgba = (hex: string, alpha: number): string => {
   return hex;
 };
 
-export default function WalletDropdown({ isOpen, onClose, accentColor }: WalletDropdownProps) {
+export default function WalletDropdown({ isOpen, onClose, shadowAccentColor }: WalletDropdownProps) {
   const handleAction = (action: string) => {
     console.log(`Action: ${action}`);
     onClose();
   };
 
-  const dropdownStyle = accentColor
+  const dropdownStyle = shadowAccentColor
     ? {
-      boxShadow: `inset 0 0 0 20px ${accentColor}, 0 20px 60px rgba(35, 247, 221, 0.25)`,
-        '--grid-color': hexToRgba(accentColor, 0.2),
+      boxShadow: `inset 0 0 0 20px ${shadowAccentColor}, 0 20px 60px rgba(35, 247, 221, 0.25)`,
+        '--grid-color': hexToRgba(shadowAccentColor, 0.2),
       } as React.CSSProperties
     : ({} as React.CSSProperties);
 

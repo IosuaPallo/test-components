@@ -27,6 +27,7 @@
 .walletSection {
   position: relative;
   overflow: visible;
+  height: fit-content;
 }
 
 .walletButton {

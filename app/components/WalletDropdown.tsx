@@ -34,9 +34,10 @@ const mockWalletData: WalletData = {
 interface WalletDropdownProps {
   isOpen: boolean;
   onClose: () => void;
+  accentColor?: string;
 }
 
-export default function WalletDropdown({ isOpen, onClose }: WalletDropdownProps) {
+export default function WalletDropdown({ isOpen, onClose, accentColor }: WalletDropdownProps) {
   const handleAction = (action: string) => {
     console.log(`Action: ${action}`);
     onClose();
@@ -44,10 +45,17 @@ export default function WalletDropdown({ isOpen, onClose }: WalletDropdownProps)
 
   if (!isOpen) return null;
 
+  const dropdownStyle = accentColor
+    ? {
+        boxShadow: `inset 0 0 0 2px ${accentColor}, 0 20px 60px rgba(155, 77, 202, 0.2)`,
+        '--grid-color': accentColor,
+      }
+    : undefined;
+
   return (
     <>
       <div className={styles.overlay} onClick={onClose} />
-      <div className={styles.dropdown}>
+      <div className={styles.dropdown} style={dropdownStyle as React.CSSProperties}>
         <div className={styles.header}>
           <div className={styles.avatarContainer}>
             <div className={styles.avatar}>{mockWalletData.avatar}</div>

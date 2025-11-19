@@ -36,7 +36,7 @@ export default function Header() {
         <div className={styles.walletSection} ref={dropdownRef}>
           <button className={styles.walletButton} onClick={toggleDropdown}>
             <span className={styles.walletIcon}>👨‍💼</span>
-            <span className={styles.walletText}>Connect Wallet</span>
+            <span className={styles.walletText}>Hero Tag</span>
             <span className={styles.chevron} style={{ transform: isDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}>
               ▼
             </span>

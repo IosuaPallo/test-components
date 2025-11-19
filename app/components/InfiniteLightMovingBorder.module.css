@@ -1,0 +1,49 @@
+@keyframes moveLight {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes borderLight {
+  0% {
+    filter: drop-shadow(0 0 8px rgba(35, 247, 221, 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(35, 247, 221, 0.8));
+  }
+  100% {
+    filter: drop-shadow(0 0 8px rgba(35, 247, 221, 0.5));
+  }
+}
+
+.infiniteLightMoving {
+  position: relative;
+  display: inline-block;
+  border: 2px solid;
+  border-color: var(--ilmb-border-color, rgba(35, 247, 221, 0.5));
+  animation: borderLight 4s var(--ilmb-animation-ease) infinite;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(35, 247, 221, 0.1) var(--ilmb-light-width),
+    transparent calc(var(--ilmb-light-width) + 10%)
+  );
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  animation: borderLight 4s var(--ilmb-animation-ease) infinite,
+    moveLight 6s ease-in-out infinite;
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}

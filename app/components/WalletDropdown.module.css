@@ -164,7 +164,7 @@
 
 .divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(15, 15, 15, 0.3), transparent);
+  background: linear-gradient(90deg, transparent, rgba(155, 77, 202, 0.3), transparent);
   margin: 20px 0;
   position: relative;
   z-index: 1;

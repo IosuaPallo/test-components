@@ -1,0 +1,88 @@
+.header {
+  background: #0a0e27;
+  border-bottom: 1px solid rgba(155, 77, 202, 0.2);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+.walletSection {
+  position: relative;
+}
+
+.walletButton {
+  all: unset;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: rgba(155, 77, 202, 0.1);
+  border: 1px solid rgba(155, 77, 202, 0.3);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.walletButton:hover {
+  background: rgba(155, 77, 202, 0.15);
+  border-color: rgba(155, 77, 202, 0.5);
+}
+
+.walletButton:active {
+  background: rgba(155, 77, 202, 0.2);
+}
+
+.walletIcon {
+  font-size: 16px;
+}
+
+.walletText {
+  white-space: nowrap;
+}
+
+.chevron {
+  font-size: 12px;
+  transition: transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .walletButton {
+    padding: 8px 12px;
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .walletIcon {
+    font-size: 14px;
+  }
+}

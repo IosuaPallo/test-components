@@ -54,7 +54,7 @@ const hexToRgba = (hex: string, alpha: number): string => {
   return hex;
 };
 
-export default function WalletDropdown({ isOpen, onClose, shadowAccentColor }: WalletDropdownProps) {
+export default function WalletDropdown({ isOpen, onClose, shadowAccentColor, gridAccentColor }: WalletDropdownProps) {
   const handleAction = (action: string) => {
     console.log(`Action: ${action}`);
     onClose();
@@ -63,7 +63,7 @@ export default function WalletDropdown({ isOpen, onClose, shadowAccentColor }: W
   const dropdownStyle = shadowAccentColor
     ? {
       boxShadow: `inset 0 0 0 20px ${shadowAccentColor}, 0 20px 60px rgba(35, 247, 221, 0.25)`,
-        '--grid-color': hexToRgba(shadowAccentColor, 0.2),
+        '--grid-color': gridAccentColor,
       } as React.CSSProperties
     : ({} as React.CSSProperties);
 

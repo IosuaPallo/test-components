@@ -196,12 +196,13 @@
 }
 
 .actionIcon {
-  font-size: 20px;
+  font-size: 20px !important;
   width: 28px;
   height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
+  color: #b0b0b0;
 }
 
 .actionLabel {

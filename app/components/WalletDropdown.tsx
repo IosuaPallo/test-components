@@ -86,7 +86,7 @@ export default function WalletDropdown({ isOpen, onClose, accentColor }: WalletD
             exit={{ opacity: 0, y: -20, scale: 0.95 }}
             transition={{
               type: 'spring',
-              stiffness: 400,
+              stiffness: 200,
               damping: 30,
               duration: 0.3,
             }}

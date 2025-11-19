@@ -11,12 +11,18 @@
   right: 0;
   width: 360px;
   background: #1a1f35;
-  border: 2px solid #9b4dca;
+  border: 1px solid rgba(35, 247, 221, 0.15);
   border-radius: 16px;
   padding: 24px;
   z-index: 1000;
-  box-shadow: 0 20px 60px rgba(155, 77, 202, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(35, 247, 221, 0.05);
   overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.dropdown:hover {
+  border-color: rgba(35, 247, 221, 0.25);
+  box-shadow: 0 12px 48px rgba(35, 247, 221, 0.15), inset 0 0 20px rgba(35, 247, 221, 0.1);
 }
 
 .dropdown::before {

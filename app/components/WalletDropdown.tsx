@@ -101,15 +101,15 @@ export default function WalletDropdown({ isOpen, onClose, accentColor }: WalletD
 
         <div className={styles.actions}>
           <button className={styles.actionButton} onClick={() => handleAction('wallet')}>
-            <span className={styles.actionIcon}>💼</span>
+            <WalletIcon className={styles.actionIcon} />
             <span className={styles.actionLabel}>Go to wallet</span>
           </button>
           <button className={styles.actionButton} onClick={() => handleAction('history')}>
-            <span className={styles.actionIcon}>⏱️</span>
+            <HistoryIcon className={styles.actionIcon} />
             <span className={styles.actionLabel}>History</span>
           </button>
           <button className={styles.actionButton} onClick={() => handleAction('logout')}>
-            <span className={styles.actionIcon}>🚪</span>
+            <LogoutIcon className={styles.actionIcon} />
             <span className={styles.actionLabel}>Log out</span>
           </button>
         </div>

@@ -191,6 +191,10 @@
   background: rgba(155, 77, 202, 0.1);
 }
 
+.actionButton:hover .actionIcon {
+  color: #ffffff;
+}
+
 .actionButton:active {
   background: rgba(155, 77, 202, 0.15);
 }

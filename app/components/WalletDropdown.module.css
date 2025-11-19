@@ -158,10 +158,11 @@
 
 .divider {
   height: 1px;
-  background: rgba(155, 77, 202, 0.2);
+  background: linear-gradient(90deg, transparent, rgba(155, 77, 202, 0.3), transparent);
   margin: 20px 0;
   position: relative;
   z-index: 1;
+  box-shadow: 0 1px 2px rgba(155, 77, 202, 0.1);
 }
 
 .actions {

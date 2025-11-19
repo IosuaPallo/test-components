@@ -1,0 +1,96 @@
+'use client';
+
+import { useState } from 'react';
+import styles from './WalletDropdown.module.css';
+
+interface Token {
+  symbol: string;
+  balance: number;
+  displayBalance: string;
+}
+
+interface WalletData {
+  name: string;
+  address: string;
+  usdBalance: number;
+  tokens: Token[];
+  avatar: string;
+}
+
+const mockWalletData: WalletData = {
+  name: 'Main Wallet',
+  address: 'erd1...gp5t',
+  usdBalance: 1234.56,
+  tokens: [
+    {
+      symbol: 'EGLD',
+      balance: 50.12,
+      displayBalance: '50.12 EGLD',
+    },
+  ],
+  avatar: '👨‍💼',
+};
+
+interface WalletDropdownProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export default function WalletDropdown({ isOpen, onClose }: WalletDropdownProps) {
+  const handleAction = (action: string) => {
+    console.log(`Action: ${action}`);
+    onClose();
+  };
+
+  if (!isOpen) return null;
+
+  return (
+    <>
+      <div className={styles.overlay} onClick={onClose} />
+      <div className={styles.dropdown}>
+        <div className={styles.header}>
+          <div className={styles.avatarContainer}>
+            <div className={styles.avatar}>{mockWalletData.avatar}</div>
+          </div>
+          <h3 className={styles.heroTag}>Hero Tag</h3>
+        </div>
+
+        <div className={styles.walletInfo}>
+          <div className={styles.walletLabel}>Main Wallet</div>
+          <div className={styles.walletAddress}>
+            <span>{mockWalletData.address}</span>
+            <button className={styles.copyButton} title="Copy address">
+              📋
+            </button>
+          </div>
+        </div>
+
+        <div className={styles.balanceSection}>
+          <div className={styles.usdBalance}>${mockWalletData.usdBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+          
+          <div className={styles.tokenBalance}>
+            <span className={styles.tokenLabel}>{mockWalletData.tokens[0].symbol}</span>
+            <span className={styles.tokenValue}>{mockWalletData.tokens[0].displayBalance}</span>
+          </div>
+        </div>
+
+        <div className={styles.divider} />
+
+        <div className={styles.actions}>
+          <button className={styles.actionButton} onClick={() => handleAction('wallet')}>
+            <span className={styles.actionIcon}>💼</span>
+            <span className={styles.actionLabel}>Go to wallet</span>
+          </button>
+          <button className={styles.actionButton} onClick={() => handleAction('history')}>
+            <span className={styles.actionIcon}>⏱️</span>
+            <span className={styles.actionLabel}>History</span>
+          </button>
+          <button className={styles.actionButton} onClick={() => handleAction('logout')}>
+            <span className={styles.actionIcon}>🚪</span>
+            <span className={styles.actionLabel}>Log out</span>
+          </button>
+        </div>
+      </div>
+    </>
+  );
+}

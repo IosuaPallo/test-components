@@ -23,16 +23,15 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(
-      var(--grid-color, rgba(155, 77, 202, 0.1)) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      var(--grid-color, rgba(155, 77, 202, 0.1)) 1px,
-      transparent 1px
-    );
+  background: linear-gradient(
+    var(--grid-color, rgba(155, 77, 202, 0.1)) 1px,
+    transparent 1px
+  ),
+  linear-gradient(
+    90deg,
+    var(--grid-color, rgba(155, 77, 202, 0.1)) 1px,
+    transparent 1px
+  );
   background-size: 40px 40px;
   opacity: 0.3;
   pointer-events: none;

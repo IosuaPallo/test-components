@@ -32,7 +32,10 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.container}>
-        <div className={styles.logo}>Hero App</div>
+        <LogoButton onRouteClick={(url, e) => {
+          e.preventDefault();
+          window.location.href = url;
+        }} />
         
         <div className={styles.walletSection} ref={dropdownRef}>
           <button className={styles.walletButton} onClick={toggleDropdown}>

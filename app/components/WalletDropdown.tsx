@@ -37,13 +37,13 @@ const mockWalletData: WalletData = {
 };
 
 interface WalletDropdownProps {
-  isOpen: boolean;
+  open: boolean;
   onClose: () => void;
   shadowAccentColor?: string;
-  gridAccentColor?: string; 
+  gridAccentColor?: string;
 }
 
-export default function WalletDropdown({ isOpen, onClose, shadowAccentColor, gridAccentColor }: WalletDropdownProps) {
+export default function WalletDropdown({ open, onClose, shadowAccentColor, gridAccentColor }: WalletDropdownProps) {
   const handleAction = (action: string) => {
     console.log(`Action: ${action}`);
     onClose();
@@ -51,7 +51,7 @@ export default function WalletDropdown({ isOpen, onClose, shadowAccentColor, gri
 
   return (
     <AnimatePresence>
-      {isOpen && (
+      {open && (
         <>
           <motion.div
             className={styles.overlay}
@@ -75,48 +75,52 @@ export default function WalletDropdown({ isOpen, onClose, shadowAccentColor, gri
               ease: 'easeOut',
             }}
           >
-        <div className={styles.header}>
-          <div className={styles.avatarContainer}>
-            <div className={styles.avatar}>{mockWalletData.avatar}</div>
-          </div>
-          <h3 className={styles.heroTag}>Hero Tag</h3>
-        </div>
+            <div className={styles.walletCard}>
+              <div className={styles.header}>
+                <div className={styles.avatarContainer}>
+                  <div className={styles.avatar}>{mockWalletData.avatar}</div>
+                </div>
+                <h3 className={styles.heroTag}>Hero Tag</h3>
+              </div>
 
-        <div className={styles.walletInfo}>
-          <div className={styles.walletLabel}>Main Wallet</div>
-          <div className={styles.walletAddress}>
-            <span className={styles.addressText}>{mockWalletData.address}</span>
-            <button className={styles.copyButton} title="Copy address">
-              <ContentCopyIcon sx={{ fontSize: 16 }} />
-            </button>
-          </div>
-        </div>
+              <div className={styles.content}>
+                <div className={styles.walletInfo}>
+                  <div className={styles.walletLabel}>Main Wallet</div>
+                  <div className={styles.walletAddress}>
+                    <span className={styles.addressText}>{mockWalletData.address}</span>
+                    <button className={styles.copyButton} title="Copy address">
+                      <ContentCopyIcon sx={{ fontSize: 16 }} />
+                    </button>
+                  </div>
+                </div>
 
-        <div className={styles.balanceSection}>
-          <div className={styles.usdBalance}>${mockWalletData.usdBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
-          
-          <div className={styles.tokenBalance}>
-            <span className={styles.tokenLabel}>{mockWalletData.tokens[0].symbol}</span>
-            <span className={styles.tokenValue}>{mockWalletData.tokens[0].displayBalance}</span>
-          </div>
-        </div>
+                <section className={styles.balanceSection}>
+                  <div className={styles.usdBalance}>${mockWalletData.usdBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
 
-        <div className={styles.divider} />
+                  <div className={styles.tokenBalance}>
+                    <span className={styles.tokenLabel}>{mockWalletData.tokens[0].symbol}</span>
+                    <span className={styles.tokenValue}>{mockWalletData.tokens[0].displayBalance}</span>
+                  </div>
+                </section>
+              </div>
 
-        <div className={styles.actions}>
-          <button className={styles.actionButton} onClick={() => handleAction('wallet')}>
-            <WalletIcon className={styles.actionIcon} />
-            <span className={styles.actionLabel}>Go to wallet</span>
-          </button>
-          <button className={styles.actionButton} onClick={() => handleAction('history')}>
-            <HistoryIcon className={styles.actionIcon} />
-            <span className={styles.actionLabel}>History</span>
-          </button>
-          <button className={styles.actionButton} onClick={() => handleAction('logout')}>
-            <LogoutIcon className={styles.actionIcon} />
-            <span className={styles.actionLabel}>Log out</span>
-          </button>
-        </div>
+              <div className={styles.divider} />
+
+              <div className={styles.actions}>
+                <button className={styles.actionButton} onClick={() => handleAction('wallet')}>
+                  <WalletIcon className={styles.actionIcon} />
+                  <span className={styles.actionLabel}>Go to wallet</span>
+                </button>
+                <button className={styles.actionButton} onClick={() => handleAction('history')}>
+                  <HistoryIcon className={styles.actionIcon} />
+                  <span className={styles.actionLabel}>History</span>
+                </button>
+                <button className={styles.actionButton} onClick={() => handleAction('logout')}>
+                  <LogoutIcon className={styles.actionIcon} />
+                  <span className={styles.actionLabel}>Log out</span>
+                </button>
+              </div>
+            </div>
           </motion.div>
         </>
       )}

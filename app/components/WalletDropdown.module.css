@@ -54,6 +54,9 @@
   align-items: center;
   gap: 16px;
   margin-bottom: 20px;
+}
+
+.content {
   position: relative;
   z-index: 1;
 }

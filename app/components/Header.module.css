@@ -28,15 +28,15 @@
   font-weight: 500;
   text-transform: none !important;
   min-width: auto !important;
+}
 
-  &:hover {
-    background: rgba(155, 77, 202, 0.15);
-    border-color: rgba(155, 77, 202, 0.5);
-  }
+.walletDropdownButton:hover {
+  background: rgba(155, 77, 202, 0.15);
+  border-color: rgba(155, 77, 202, 0.5);
+}
 
-  &:active {
-    background: rgba(155, 77, 202, 0.2);
-  }
+.walletDropdownButton:active {
+  background: rgba(155, 77, 202, 0.2);
 }
 
 .walletIcon {

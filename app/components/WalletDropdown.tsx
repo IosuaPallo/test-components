@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, ReactNode } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import WalletIcon from '@mui/icons-material/Wallet';
 import HistoryIcon from '@mui/icons-material/History';
@@ -20,6 +20,13 @@ interface WalletData {
   usdBalance: number;
   tokens: Token[];
   avatar: string;
+}
+
+interface ActionConfig {
+  id: 'wallet' | 'history' | 'logout';
+  label: string;
+  icon: ReactNode;
+  handler: () => void;
 }
 
 const mockWalletData: WalletData = {
@@ -44,10 +51,43 @@ interface WalletDropdownProps {
 }
 
 export default function WalletDropdown({ open, onClose, shadowAccentColor, gridAccentColor }: WalletDropdownProps) {
-  const handleAction = (action: string) => {
-    console.log(`Action: ${action}`);
+  // Action handlers
+  const handleWalletAction = () => {
+    console.log('Action: wallet');
     onClose();
   };
+
+  const handleHistoryAction = () => {
+    console.log('Action: history');
+    onClose();
+  };
+
+  const handleLogoutAction = () => {
+    console.log('Action: logout');
+    onClose();
+  };
+
+  // Action configuration
+  const actions: ActionConfig[] = [
+    {
+      id: 'wallet',
+      label: 'Go to wallet',
+      icon: <WalletIcon className={styles.actionIcon} />,
+      handler: handleWalletAction,
+    },
+    {
+      id: 'history',
+      label: 'History',
+      icon: <HistoryIcon className={styles.actionIcon} />,
+      handler: handleHistoryAction,
+    },
+    {
+      id: 'logout',
+      label: 'Log out',
+      icon: <LogoutIcon className={styles.actionIcon} />,
+      handler: handleLogoutAction,
+    },
+  ];
 
   return (
     <AnimatePresence>
@@ -107,18 +147,16 @@ export default function WalletDropdown({ open, onClose, shadowAccentColor, gridA
               <div className={styles.divider} />
 
               <div className={styles.actions}>
-                <button className={styles.actionButton} onClick={() => handleAction('wallet')}>
-                  <WalletIcon className={styles.actionIcon} />
-                  <span className={styles.actionLabel}>Go to wallet</span>
-                </button>
-                <button className={styles.actionButton} onClick={() => handleAction('history')}>
-                  <HistoryIcon className={styles.actionIcon} />
-                  <span className={styles.actionLabel}>History</span>
-                </button>
-                <button className={styles.actionButton} onClick={() => handleAction('logout')}>
-                  <LogoutIcon className={styles.actionIcon} />
-                  <span className={styles.actionLabel}>Log out</span>
-                </button>
+                {actions.map((action) => (
+                  <button
+                    key={action.id}
+                    className={styles.actionButton}
+                    onClick={action.handler}
+                  >
+                    {action.icon}
+                    <span className={styles.actionLabel}>{action.label}</span>
+                  </button>
+                ))}
               </div>
             </div>
           </motion.div>

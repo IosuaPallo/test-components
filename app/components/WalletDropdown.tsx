@@ -37,13 +37,13 @@ const mockWalletData: WalletData = {
 };
 
 interface WalletDropdownProps {
-  isOpen: boolean;
+  open: boolean;
   onClose: () => void;
   shadowAccentColor?: string;
-  gridAccentColor?: string; 
+  gridAccentColor?: string;
 }
 
-export default function WalletDropdown({ isOpen, onClose, shadowAccentColor, gridAccentColor }: WalletDropdownProps) {
+export default function WalletDropdown({ open, onClose, shadowAccentColor, gridAccentColor }: WalletDropdownProps) {
   const handleAction = (action: string) => {
     console.log(`Action: ${action}`);
     onClose();
@@ -51,7 +51,7 @@ export default function WalletDropdown({ isOpen, onClose, shadowAccentColor, gri
 
   return (
     <AnimatePresence>
-      {isOpen && (
+      {open && (
         <>
           <motion.div
             className={styles.overlay}

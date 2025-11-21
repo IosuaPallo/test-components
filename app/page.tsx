@@ -2,9 +2,14 @@
 
 import Image from "next/image";
 import Header from "./components/Header";
+import LoginButton from "./components/LoginButton";
 import styles from "./page.module.css";
 
 export default function Home() {
+  const handleLogin = async () => {
+    console.log('Login clicked');
+  };
+
   return (
     <>
       <Header />
@@ -24,6 +29,7 @@ export default function Home() {
               Click your HeroTag in the header to see your wallet dropdown. This component is ready to be integrated with mx-sdk-dapp and mx-sdk-core for real wallet data.
             </p>
           </div>
+          <LoginButton onClick={handleLogin} label="DeFi Wallet" />
           <div className={styles.ctas}>
             <a
               className={styles.primary}
